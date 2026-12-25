@@ -1,4 +1,4 @@
-# Des rues aux pressions : réseau d'eau potable hypothétique dans le Grand Est
+# Modélisation d'un réseau d'eau potable hypothétique dans le Grand Est
 
 Afin d'étudier la pression de l'eau dans un quartier sans avoir le plan du réseau, ce script trace un réseau hypothétique sur les rues, puis calcule les pressions avec EPANET. Il marche pour une commune du Grand Est ou pour un de ses quartiers, avec des données publiques.
 
