@@ -16,18 +16,18 @@ video{margin-top:22px;border-radius:8px;border:1px solid #2a5570;background:#061
 a:focus-visible{outline:3px solid #ff9a5c;outline-offset:3px}
 h3.exp{margin-top:34px;font-size:22px}.sous{font-size:20px}
 ol{margin:16px 0 26px;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}li{counter-increment:n}li b{display:block}li b::before{content:counter(n) ". "}li span{display:block;color:#bcd5e2;font-size:16px;margin-top:4px}
-footer{font-size:15px;color:var(--doux)}
+.nuit p a{color:#fff}footer{font-size:15px;color:var(--doux)}
 @media(max-width:820px){ol{grid-template-columns:minmax(0,1fr);gap:14px}.cartes{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="band nuit"><div class="in"><h1>Modélisation d’un réseau d’eau potable</h1><p class="avis sous">Le réseau est hypothétique, sans lien avec le réseau réel.</p></div></header>
-<main><section class="band"><div class="in"><h2>Exemple : quartier Brichambeau</h2><p>À Vandœuvre-lès-Nancy, avec QGIS, QGISRed et EPANET. J’ai tracé le réseau sur les rues.</p><div class="cartes">
+<main><section class="band"><div class="in"><h2>Exemple : quartier Brichambeau</h2><p>À Vandœuvre-lès-Nancy, avec QGIS, QGISRed et EPANET. J’ai tracé le réseau sur les rues. Il fait 4,6 km de conduites, pour 354 logements.</p><div class="cartes">
 <figure><a href="carte_jour_normal.png" title="Agrandir la carte"><img src="carte_jour_normal.png" alt="Carte des pressions un jour normal"></a><figcaption><h3>Un jour normal</h3><p>La pression la plus basse est de 29,9 m, donc il n’y a pas de problème.</p></figcaption></figure><figure><a href="carte_poteau_ouvert.png" title="Agrandir la carte"><img src="carte_poteau_ouvert.png" alt="Carte des pressions avec le poteau incendie J24 ouvert"></a><figcaption><h3>Avec un poteau incendie ouvert</h3><p>Il reste 20,3 m au point le plus faible. Il faut au moins 10 m.</p></figcaption></figure><figure><a href="carte_diametre_en_moins.png" title="Agrandir la carte"><img src="carte_diametre_en_moins.png" alt="Carte de la baisse de pression avec des conduites plus petites"></a><figcaption><h3>Avec des conduites plus petites</h3><p>La pression baisse de 27,7 m au même point. Le poteau ne marche plus.</p></figcaption></figure>
 </div></div></section>
 <section class="band nuit"><div class="in"><h2>Script Python pour le Grand Est</h2><p>Le script fait le même travail tout seul. Je choisis le département, la ville et le quartier. Dans la vidéo, je le lance sur les 43 quartiers de Nancy.</p>
 <video controls playsinline preload="none" poster="demo.jpg" width="1920" height="1080" aria-label="Démonstration du script sur les 43 quartiers de Nancy, sans son"><source src="demo.mp4" type="video/mp4"></video>
 <h3 class="exp">Ce que fait le script</h3>
 <ol><li><b>Les rues</b><span>Il télécharge les rues, les bâtiments et les quartiers de l’IGN.</span></li><li><b>Le réseau</b><span>Une rue devient une conduite et un carrefour devient un nœud.</span></li><li><b>La demande</b><span>Chaque logement va au nœud le plus proche.</span></li><li><b>Le relief</b><span>L’IGN donne l’altitude de chaque nœud.</span></li><li><b>Les poteaux incendie</b><span>Il ouvre un poteau à chaque nœud, l’un après l’autre. Il faut au moins 10 m de pression, sinon il agrandit les conduites.</span></li></ol>
-<p>À la fin, j’ai un tableau par quartier, une carte QGIS déjà mise en couleur et des fichiers EPANET.</p></div></section></main>
+<p>À la fin, j’ai un tableau par quartier, une carte QGIS déjà mise en couleur et des fichiers EPANET. <a href="https://github.com/mohamed-aba/reseau-eau-grand-est">Le code est sur GitHub</a>.</p></div></section></main>
 <footer class="band" style="padding-block:24px"><div class="in">Mohamed ABA, 2026. Données : IGN et INSEE.</div></footer>
 <script data-goatcounter="https://mohamedaba.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
