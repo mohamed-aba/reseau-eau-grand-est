@@ -1,0 +1,5 @@
+# données téléchargées et résultats
+donnees_ign/
+resultats/
+__pycache__/
+*.pyc

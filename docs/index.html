@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Des rues aux pressions d’eau</title>
+<meta name="claude:search" content="Page simple de présentation d’un projet de modélisation d’eau potable : trois cartes de pression d’un quartier de Vandœuvre-lès-Nancy, une vidéo de démonstration d’un script Python et un lien vers le code.">
+<meta name="description" content="Trois cartes de pression et un script Python pour modéliser un réseau d’eau potable hypothétique.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071e30);--ink:light-dark(#0b2436,#eef6fa);--doux:light-dark(#46606f,#a9c3d1);--trait:light-dark(#cfdde5,#24465c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px;margin-top:14px}
+p{margin:10px 0 0;max-width:68ch}img,video{display:block;width:100%;height:auto}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.nuit{background:#092b44;color:#f0f7fa}.nuit p{color:#bcd5e2}.nuit .avis{color:#ffc9a8}
+.cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}.cartes a{display:block;background:#fff;border:1px solid var(--trait);border-radius:6px;padding:6px}figure{margin:0}figcaption p{color:var(--doux);margin-top:6px}
+video{margin-top:22px;border-radius:8px;border:1px solid #2a5570;background:#061e31;aspect-ratio:16/9}
+.b{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;background:#f0f7fa;color:#092b44}a:focus-visible{outline:3px solid #ff9a5c;outline-offset:3px}
+footer{font-size:15px;color:var(--doux)}
+@media(max-width:820px){.cartes{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band nuit"><div class="in"><h1>Des rues aux pressions d’eau</h1><p>J’ai modélisé un réseau d’eau potable tracé sur les rues, d’abord à la main pour un quartier de Vandœuvre-lès-Nancy, puis avec un script Python pour les communes du Grand Est.</p><p class="avis">Le réseau est hypothétique, sans lien avec le réseau réel.</p></div></header>
+<main><section class="band"><div class="in"><h2>Mes trois cartes</h2><p>Le quartier Brichambeau, fait avec QGIS, QGISRed et EPANET.</p><div class="cartes">
+<figure><a href="carte_jour_normal.png" title="Agrandir la carte"><img src="carte_jour_normal.png" alt="Carte des pressions un jour normal"></a><figcaption><h3>Un jour normal</h3><p>La pression la plus basse est de 29,9 m, donc il n’y a pas de problème.</p></figcaption></figure><figure><a href="carte_poteau_ouvert.png" title="Agrandir la carte"><img src="carte_poteau_ouvert.png" alt="Carte des pressions avec le poteau incendie J24 ouvert"></a><figcaption><h3>Avec un poteau incendie ouvert</h3><p>Il reste 20,3 m au point le plus faible. Il faut au moins 10 m.</p></figcaption></figure><figure><a href="carte_diametre_en_moins.png" title="Agrandir la carte"><img src="carte_diametre_en_moins.png" alt="Carte de la baisse de pression avec des conduites plus petites"></a><figcaption><h3>Avec des conduites plus petites</h3><p>La pression baisse de 27,7 m au même point. Le poteau ne marche plus.</p></figcaption></figure>
+</div></div></section>
+<section class="band nuit"><div class="in"><h2>Le script en vidéo</h2><p>Je lance le script pour Colmar, et il fait le même travail tout seul pour les 26 quartiers de la ville.</p>
+<video controls playsinline preload="none" poster="demo.jpg" width="1280" height="720" aria-label="Démonstration du script sur la ville de Colmar"><source src="demo.mp4" type="video/mp4"></video>
+<a class="b" href="https://github.com/mohamed-aba/reseau-eau-grand-est">Voir le script et le détail sur GitHub</a></div></section></main>
+<footer class="band" style="padding-block:24px"><div class="in">Mohamed ABA, 2026. Données : IGN et INSEE.</div></footer>
+</body></html>

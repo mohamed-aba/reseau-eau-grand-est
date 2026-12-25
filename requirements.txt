@@ -1,0 +1,3 @@
+wntr==1.5.0
+six
+geopandas
